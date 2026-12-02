@@ -120,17 +120,15 @@ def main():
     print("seg durations:", {k: round(v, 2) for k, v in seg_dur.items()})
     print("total video: %.1fs" % total)
 
-    # 每段幻灯片编码为临时 mp4
+    # 每段幻灯片编码为纯视频临时 mp4（不带静音音轨，避免合流时被误选为音轨）
     clips = []
     for i, m in enumerate(slides_meta):
         clip = os.path.join(SLIDES, f"clip_{i:02d}.mp4")
         subprocess.run([
             "ffmpeg", "-y", "-loglevel", "error",
             "-loop", "1", "-t", f"{m['duration']:.3f}", "-i", m["path"],
-            "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
             "-c:v", "libx264", "-preset", "medium", "-crf", "20",
-            "-pix_fmt", "yuv420p", "-r", "24", "-c:a", "aac", "-b:a", "128k",
-            "-shortest", clip], check=True)
+            "-pix_fmt", "yuv420p", "-r", "24", "-an", clip], check=True)
         clips.append(clip)
 
     # 拼接清单
@@ -148,9 +146,17 @@ def main():
     silent_video = os.path.join(SLIDES, "silent.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat",
                     "-safe", "0", "-i", concat_list, "-c", "copy", silent_video], check=True)
+
+    # 旁白先拼成一条标准 WAV，避免多 WAV 直接入流时格式不一致
+    narration = os.path.join(AUDIO, "narration.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat",
+                    "-safe", "0", "-i", audio_list, "-c:a", "pcm_s16le",
+                    "-ar", "44100", "-ac", "2", narration], check=True)
+
+    # 显式映射：视频来自幻灯片拼接，音频来自旁白
     subprocess.run([
-        "ffmpeg", "-y", "-loglevel", "error", "-i", silent_video,
-        "-f", "concat", "-safe", "0", "-i", audio_list,
+        "ffmpeg", "-y", "-loglevel", "error", "-i", silent_video, "-i", narration,
+        "-map", "0:v:0", "-map", "1:a:0",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
         "-shortest", OUT], check=True)
     print("saved", OUT)
