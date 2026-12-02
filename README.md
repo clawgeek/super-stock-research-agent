@@ -1,5 +1,9 @@
 <p align="center"><b>简体中文</b> | <a href="README_en.md">English</a></p>
 
+<p align="center">
+  <img src="docs/demo/banner/banner.png" alt="Vibe-Research 个人 AI 投研工作台 · A股 / 美股 / 港股" width="100%" />
+</p>
+
 <h1 align="center">Vibe Research</h1>
 
 <p align="center">
@@ -27,6 +31,14 @@
 </p>
 
 Vibe-Research 是一款面向个人投资者的 AI 投研工作台，把市场资讯、行业跟踪、公司研究和资料管理汇集在一起，让研究有据可查、持续积累。
+
+> **说明：** 本仓库为「超级股票投研智能体」演示复刻版，由 **桑杰逊** 整理发布；基于上游开源项目 [simonlin1212/Vibe-Research](https://github.com/simonlin1212/Vibe-Research)（MIT License）复刻，新增了演示视频与仓库 Banner。功能、源码与上游版权归属以上游为准，署名与许可证见文末及 [LICENSE](LICENSE)。
+
+## 演示视频
+
+约 3 分钟功能演示（TTS 中文讲解，画面为本机真实界面）：
+
+<video src="docs/demo/vibe-research-demo.mp4" controls width="100%"></video>
 
 ---
 

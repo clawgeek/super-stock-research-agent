@@ -23,3 +23,9 @@ dist/
 # 系统与日志
 .DS_Store
 *.log
+
+# 演示视频中间产物与原始旁白（成片已内嵌音轨）
+docs/demo/slides/
+docs/demo/audio/*.wav
+docs/demo/audio/concat.txt
+docs/demo/banner/bg.png
